@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="회화 작가 전유현의 온라인 포트폴리오. 추억과 기억, 지나간 시간의 흔적을 기록합니다.">
+  <title>Jeon Yu Hyeon — Portfolio</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --ink: #171717;
+      --muted: #777;
+      --line: #e8e8e8;
+      --accent: #9b765d;
+      --page: min(1240px, calc(100% - 64px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      width: var(--page);
+      margin: 0 auto;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 15px; letter-spacing: .08em; font-weight: 600; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .16em; font-weight: 400; }
+    nav { display: flex; gap: 30px; align-items: center; }
+    nav a { color: #555; font-size: 11px; letter-spacing: .13em; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .menu-toggle { display: none; border: 0; background: none; padding: 8px 0 8px 8px; color: var(--ink); }
+    .hero {
+      width: var(--page);
+      margin: 0 auto;
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 7%;
+      align-items: center;
+      padding: 76px 0 92px;
+    }
+    .eyebrow { color: var(--accent); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 20px 0 18px; font-size: clamp(42px, 6vw, 76px); line-height: 1.08; letter-spacing: -.065em; font-weight: 500; }
+    .hero-copy { color: #555; font-size: 14px; line-height: 1.9; word-break: keep-all; }
+    .hero-en { margin-top: 34px; color: #999; font-size: 10px; letter-spacing: .16em; }
+    .hero-image { background: #f5f4f1; min-height: 390px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-image img { display: block; width: 100%; height: 100%; max-height: 560px; object-fit: contain; }
+    .image-missing { padding: 40px; color: #999; font-size: 12px; text-align: center; line-height: 1.8; }
+    section { width: var(--page); margin: 0 auto; padding: 90px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 42px; }
+    .section-title { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.04em; }
+    .section-note { color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+    .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 54px; }
+    .work-card { min-width: 0; }
+    .work-image { background: #f5f4f1; min-height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .work-image img { width: 100%; height: auto; max-height: 680px; object-fit: contain; display: block; }
+    .work-info { display: flex; justify-content: space-between; gap: 16px; padding-top: 17px; }
+    .work-name { margin: 0 0 8px; font-size: 15px; font-weight: 500; }
+    .work-meta { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .work-year { color: #888; font-size: 11px; white-space: nowrap; }
+    .about-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 10%; }
+    .about-label { color: var(--accent); font-size: 10px; letter-spacing: .18em; }
+    .about-name { margin: 14px 0 0; font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
+    .about-text { max-width: 650px; color: #555; font-size: 14px; line-height: 2.05; word-break: keep-all; }
+    .about-text p { margin: 0 0 18px; }
+    .experience-empty { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .contact-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+    .contact-label { color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .email-line { width: min(420px, 60%); min-height: 28px; border-bottom: 1px solid #aaa; }
+    footer { width: var(--page); margin: 0 auto; border-top: 1px solid var(--line); padding: 25px 0 35px; display: flex; justify-content: space-between; color: #999; font-size: 10px; letter-spacing: .08em; }
+    @media (max-width: 700px) {
+      :root { --page: calc(100% - 36px); }
+      .topbar { height: 72px; position: relative; }
+      .menu-toggle { display: block; cursor: pointer; font-size: 11px; letter-spacing: .12em; }
+      nav { display: none; position: absolute; z-index: 5; top: 71px; left: -18px; right: -18px; padding: 22px 18px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 20px; }
+      nav.open { display: flex; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 34px; padding: 66px 0 70px; }
+      .hero-image { min-height: 270px; }
+      .hero-image img { max-height: 440px; }
+      section { padding: 66px 0; }
+      .section-head { margin-bottom: 28px; }
+      .works-grid { grid-template-columns: 1fr; row-gap: 38px; }
+      .about-layout { grid-template-columns: 1fr; gap: 28px; }
+      .contact-row { align-items: flex-start; flex-direction: column; }
+      .email-line { width: 100%; }
+      footer { gap: 16px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">전유현<small>JEON YU HYEON</small></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
+    <nav id="site-nav" aria-label="주요 메뉴">
+      <a href="#home">HOME</a>
+      <a href="#works">WORKS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#exhibitions">EXHIBITIONS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div>
+        <div class="eyebrow">Painter / Artist</div>
+        <h1>Jeon<br>Yu Hyeon</h1>
+        <p class="hero-copy">추억을 그리는 작가입니다.</p>
+        <div class="hero-en">PAINTING · MEMORY · RECORD</div>
+      </div>
+      <div class="hero-image">
+        <img src="artwork-01.webp" alt="전유현의 작품 기억의 흔적" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="image-missing" style="display:none;">대표 이미지가 표시되지 않습니다.<br>artwork-01.webp 파일을 index.html과 같은 폴더에 넣어 주세요.</div>
+      </div>
+    </div>
+
+    <section id="works">
+      <div class="section-head">
+        <h2 class="section-title">Selected Works</h2>
+        <span class="section-note">2025 — PAINTING</span>
+      </div>
+      <div class="works-grid">
+        <article class="work-card">
+          <div class="work-image"><img src="artwork-01.webp" alt="기억의 흔적" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;image-missing&quot;>artwork-01.webp<br>이미지 파일을 같은 폴더에 넣어 주세요.</div>';"></div>
+          <div class="work-info"><div><h3 class="work-name">기억의 흔적</h3><p class="work-meta">150 × 90 cm<br>Acrylic on Canvas, Acrylic marker, Paint, Pen</p></div><span class="work-year">2025</span></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image"><img src="artwork-02.webp" alt="상어가 있을지도 몰라" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;image-missing&quot;>artwork-02.webp<br>이미지 파일을 같은 폴더에 넣어 주세요.</div>';"></div>
+          <div class="work-info"><div><h3 class="work-name">상어가 있을지도 몰라</h3><p class="work-meta">73 × 53 cm<br>Acrylic on Canvas, Acrylic marker, Paint, Pen</p></div><span class="work-year">2025</span></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image"><img src="artwork-03.webp" alt="빗 속 동굴" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;image-missing&quot;>artwork-03.webp<br>이미지 파일을 같은 폴더에 넣어 주세요.</div>';"></div>
+          <div class="work-info"><div><h3 class="work-name">빗 속 동굴</h3><p class="work-meta">53 × 73 cm<br>Acrylic on Canvas, Acrylic marker, Paint, Pen</p></div><span class="work-year">2025</span></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image"><img src="artwork-04.webp" alt="무너지지 않도록" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;image-missing&quot;>artwork-04.webp<br>이미지 파일을 같은 폴더에 넣어 주세요.</div>';"></div>
+          <div class="work-info"><div><h3 class="work-name">무너지지 않도록</h3><p class="work-meta">90 × 90 cm<br>Acrylic on Canvas, Acrylic marker, Paint, Pen</p></div><span class="work-year">2025</span></div>
+        </article>
+        <article class="work-card">
+          <div class="work-image"><img src="artwork-05.webp" alt="커튼콜" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;image-missing&quot;>artwork-05.webp<br>이미지 파일을 같은 폴더에 넣어 주세요.</div>';"></div>
+          <div class="work-info"><div><h3 class="work-name">커튼콜</h3><p class="work-meta">72 × 90 cm<br>Acrylic on Canvas, Acrylic marker, Paint, Pen</p></div><span class="work-year">2025</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <h2 class="section-title">About</h2>
+        <span class="section-note">ARTIST</span>
+      </div>
+      <div class="about-layout">
+        <div><div class="about-label">ABOUT THE ARTIST</div><p class="about-name">전유현<br><span style="font-size:13px;color:#888;font-weight:400;letter-spacing:.04em;">Jeon Yu Hyeon</span></p></div>
+        <div class="about-text">
+          <p>회화 작업을 중심으로 활동하는 작가 전유현입니다.</p>
+          <p>지나간 시간 속에 남겨진 장면과 감정에 관심이 있습니다. 시간이 흐르면서 희미해지거나 조금씩 달라지는 기억들을 그림으로 다시 꺼내어 기록합니다.</p>
+          <p>저에게 그림을 그리는 행위는 과거의 순간을 되짚어보고, 그 안에 남아 있는 소중한 감정들을 오래 간직하기 위한 방법입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exhibitions">
+      <div class="section-head">
+        <h2 class="section-title">Exhibitions</h2>
+        <span class="section-note">EXHIBITIONS & EXPERIENCE</span>
+      </div>
+      <p class="experience-empty">전시 및 활동 이력을 이곳에 추가해 주세요.</p>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <h2 class="section-title">Contact</h2>
+        <span class="section-note">GET IN TOUCH</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">EMAIL</span>
+        <div class="email-line" aria-label="이메일 주소를 입력할 공간"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2025 JEON YU HYEON</span><span>PORTFOLIO</span></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#site-nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
